@@ -64,6 +64,13 @@ require_once __DIR__ . '/config.php';
 
   <?php include __DIR__ . '/includes/footer.php'; ?>
 
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightboxModal">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <img class="lightbox-image" id="lightboxImage" src="" alt="Popup Image">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
   <!-- Main JavaScript -->
   <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -166,6 +173,38 @@ require_once __DIR__ . '/config.php';
           particle.style.animationDuration = (6 + Math.random() * 6) + 's';
           particleContainer.appendChild(particle);
         }
+      }
+
+      // ---- Lightbox ----
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxImage = document.getElementById('lightboxImage');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxClose = document.getElementById('lightboxClose');
+      const productCards = document.querySelectorAll('.product-card');
+
+      if (lightboxModal && productCards.length > 0) {
+        productCards.forEach(function(card) {
+          const img = card.querySelector('.product-card-image img');
+          if (img) {
+            card.addEventListener('click', function(e) {
+              const imgSrc = img.getAttribute('src');
+              const imgAlt = img.getAttribute('alt');
+              lightboxImage.setAttribute('src', imgSrc);
+              lightboxCaption.textContent = imgAlt || '';
+              lightboxModal.classList.add('active');
+            });
+          }
+        });
+
+        lightboxClose.addEventListener('click', function() {
+          lightboxModal.classList.remove('active');
+        });
+
+        lightboxModal.addEventListener('click', function(e) {
+          if (e.target !== lightboxImage) {
+            lightboxModal.classList.remove('active');
+          }
+        });
       }
 
     });

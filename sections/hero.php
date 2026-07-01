@@ -44,10 +44,4 @@
     </div>
   </div>
 
-  <div class="hero-scroll">
-    <a href="#products">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
-    </a>
-  </div>
 </section>
